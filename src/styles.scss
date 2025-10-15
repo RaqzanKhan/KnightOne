@@ -1,0 +1,65 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.form-group {
+  display: block;
+  margin-bottom: 15px;
+
+  input {
+    padding: 0;
+    height: initial;
+    width: initial;
+    margin-bottom: 0;
+    display: none;
+    cursor: pointer;
+  }
+
+  label {
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    gap: 6px;
+
+    &::before {
+      content: '';
+      border-radius: 50px;
+      height: 20px;
+      border: 2px solid #009961;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05),
+                  inset 0px -15px 10px -12px rgba(0, 0, 0, 0.05);
+      padding: 10px;
+      display: inline-block;
+      position: relative;
+      vertical-align: middle;
+      cursor: pointer;
+    }
+  }
+
+  input:checked + label {
+    &::after {
+      content: '';
+      background-color: white;
+      display: block;
+      position: absolute;
+      top: -3px;
+      left: 13px;
+      width: 7px;
+      height: 20px;
+      border: solid #009961;
+      border-width: 0 2.5px 3px 0;
+      transform: rotate(45deg);
+    }
+  }
+}
+
+.scrollable-container {
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  max-height: 400px;
+}
+
+
+
