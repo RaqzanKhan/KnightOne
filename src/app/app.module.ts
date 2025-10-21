@@ -7,6 +7,7 @@ import { AllComponent } from './all/all.component';
 import { AppdataComponent } from './appdata/appdata.component';
 import { CardComponent } from './card/card.component';
 import { WebComponent } from './web/web.component';
+import { BlogComponent } from './blog/blog.component';
 
 @NgModule({
   declarations: [
@@ -15,6 +16,7 @@ import { WebComponent } from './web/web.component';
     AppdataComponent,
     CardComponent,
     WebComponent,
+    BlogComponent,
   ],
   imports: [
     BrowserModule,

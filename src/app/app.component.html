@@ -1,19 +1,14 @@
-<button class="float-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
-  <i class="ri-arrow-up-line"></i>
-</button>
-
-
 <section id="navbar_bckground_color">
     <div class="container">
         <nav>
             <h1>Knightone</h1>
             <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#service">Service</a></li>
-                <li><a href="#portfolio">Portfolio</a></li>
-                <li><a href="#pricing">Pricing</a></li>
-                <li><a href="#">Blog</a></li>
+                <li> <a (click)="scrollToSection('home'); closeBlogSection() ">Home</a></li>
+                <li> <a (click)="scrollToSection('about'); closeBlogSection()">About</a></li>
+                <li> <a (click)="scrollToSection('service'); closeBlogSection()">Services</a></li>
+                <li> <a (click)="scrollToSection('portfolio'); closeBlogSection()">portfolio</a></li>
+                <li> <a (click)="scrollToSection('pricing'); closeBlogSection()">pricing</a></li>
+                <li> <a (click)="openBlogSection()">blog</a></li>
                 <li>
                     <ul>
                         <li>
@@ -35,603 +30,621 @@
                         </li>
                     </ul>
                 </li>
-                <li><a href="#">Contact</a></li>
+                <li> <a (click)="scrollToSection('contect'); closeBlogSection()">contect</a></li>
             </ul>
             <button class="btn_primary">Get Started</button>
         </nav>
     </div>
 </section>
 
-<section id="home">
-    <div class="home_bckground_image">
-        <div class="home_bckground_colors">
-            <h1>Welcome to Our Website</h1>
-            <p>We are team of talented designers making websites with Bootstrap</p>
-            <span>
-                <i class="ri-play-fill"></i>
-            </span>
-        </div>
-    </div>
-</section>
+<div *ngIf="showBlog; else homeContent">
+    <app-blog></app-blog>
+</div>
 
-<section id="about">
-    <div class="container my-5">
-        <div class="row">
-            <div id="nav_section">
-                <h1 class="nav_title">About</h1>
-                <p class="section_subtitle">
-                    Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit
-                </p>
-            </div>
-
-            <div class="col-md-6">
+<ng-template #homeContent>
+    <section id="home">
+        <div class="home_bckground_image">
+            <div class="home_bckground_colors">
+                <h1>Welcome to Our Website</h1>
+                <p>We are team of talented designers making websites with Bootstrap</p>
                 <span>
-                    <p>
-                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-                        labore et dolore magna aliqua.
-                    </p>
-                </span>
-
-                <span class="about_checkbox">
-                    <div class="new">
-                        <form>
-                            <div class="form-group">
-                                <input type="checkbox" id="1">
-                                <label for="1">
-                                    Ullamco laboris nisi ut aliquip ex ea commodo consequat.
-                                </label>
-                            </div>
-                            <div class="form-group">
-                                <input type="checkbox" id="2">
-                                <label for="2">
-                                    Duis aute irure dolor in reprehenderit in voluptate velit.
-                                </label>
-                            </div>
-                            <div class="form-group">
-                                <input type="checkbox" id="3">
-                                <label for="3">
-                                    Ullamco laboris nisi ut aliquip ex ea commodo
-                                </label>
-                            </div>
-                        </form>
-                    </div>
+                    <i class="ri-play-fill"></i>
                 </span>
             </div>
-            <div class="col-md-6">
-                <p>
-                    Ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in
-                    voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non
-                    proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-                </p>
-                <button class="btn_primary">Read More</button>
-            </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<section id="service">
-    <div class="container my-5">
-        <div class="row">
-            <div id="nav_section">
-                <h2 class="nav_title">Services</h2>
-                <p class="section_subtitle">
-                    Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit
-                </p>
-            </div>
-            <div class="col-md-4 my-4">
-                <div class="service-card">
-                    <div class="icon">
-                        <i class="ri-pulse-line"></i>
-                    </div>
-                    <h3>Nesciunt Mete</h3>
-                    <p>
-                        Provident nihil minus qui consequatur non omnis maiores. Eos accusantium minus dolores iure
-                        perferendis
-                        tempore et consequatur.
+    <section id="about">
+        <div class="container my-5">
+            <div class="row">
+                <div id="nav_section">
+                    <h1 class="nav_title">About</h1>
+                    <p class="section_subtitle">
+                        Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit
                     </p>
                 </div>
-            </div>
 
-            <div class="col-md-4 my-4">
-                <div class="service-card">
-                    <div class="icon">
-                        <i class="ri-wifi-line"></i>
-                    </div>
-                    <h3>Eosle Commodi</h3>
-                    <p>
-                        Ut autem aut autem non a. Sint sint sit facilis nam iusto sint. Libero corrupti neque eum hic
-                        non ut
-                        nesciunt
-                        dolorem.
-                    </p>
-                </div>
-            </div>
-
-            <div class="col-md-4 my-4">
-                <div class="service-card">
-                    <div class="icon">
-                        <i class="ri-artboard-line"></i>
-                    </div>
-                    <h3>Ledo Markt</h3>
-                    <p>
-                        Ut excepturi voluptatem nisi sed. Quidem fuga consequatur. Minus ea aut. Vel qui id voluptas
-                        adipisci eos
-                        earum corrupti.
-                    </p>
-                </div>
-            </div>
-
-            <div class="col-md-4 ">
-                <div class="service-card">
-                    <div class="icon">
-                        <i class="ri-shape-line"></i>
-                    </div>
-                    <h3>Asperiores Commodit</h3>
-                    <p>
-                        Non et temporibus minus omnis sed dolor esse consequatur. Cupiditate sed error ea fuga sit
-                        provident adipisci neque.
-                    </p>
-                </div>
-            </div>
-
-            <div class="col-md-4 ">
-                <div class="service-card">
-                    <div class="icon">
-                        <i class="ri-calendar-line"></i>
-                    </div>
-                    <h3>Velit Doloremque</h3>
-                    <p>
-                        Cumque et suscipit saepe. Est maiores autem enim facilis ut aut ipsam corporis aut. Sed animi at
-                        autem alias eius labore.
-                    </p>
-                </div>
-            </div>
-
-            <div class="col-md-4">
-                <div class="service-card">
-                    <div class="icon">
-                        <i class="ri-message-line"></i>
-                    </div>
-                    <h3>Dolori Architecto</h3>
-                    <p>
-                        Hic molestias ea quibusdam eos. Fugiat enim doloremque aut neque non et debitis iure. Corrupti
-                        recusandae ducimus enim.
-                    </p>
-                </div>
-            </div>
-
-        </div>
-    </div>
-
-    <div class="service_background_image my-4">
-        <div class="service_background_color">
-            <div class="container">
-                <div class="row">
-                    <div class="col-md-8">
-                        <h1>Call To Action</h1>
+                <div class="col-md-6">
+                    <span>
                         <p>
-                            Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
-                            pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt
-                            mollit anim id est laborum.
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+                            labore et dolore magna aliqua.
+                        </p>
+                    </span>
+
+                    <span class="about_checkbox">
+                        <div class="new">
+                            <form>
+                                <div class="form-group">
+                                    <input type="checkbox" id="1">
+                                    <label for="1">
+                                        Ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                                    </label>
+                                </div>
+                                <div class="form-group">
+                                    <input type="checkbox" id="2">
+                                    <label for="2">
+                                        Duis aute irure dolor in reprehenderit in voluptate velit.
+                                    </label>
+                                </div>
+                                <div class="form-group">
+                                    <input type="checkbox" id="3">
+                                    <label for="3">
+                                        Ullamco laboris nisi ut aliquip ex ea commodo
+                                    </label>
+                                </div>
+                            </form>
+                        </div>
+                    </span>
+                </div>
+                <div class="col-md-6">
+                    <p>
+                        Ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit
+                        in
+                        voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat
+                        non
+                        proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                    </p>
+                    <button class="btn_primary">Read More</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="service">
+        <div class="container my-5">
+            <div class="row">
+                <div id="nav_section">
+                    <h2 class="nav_title">Services</h2>
+                    <p class="section_subtitle">
+                        Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit
+                    </p>
+                </div>
+                <div class="col-md-4 my-4">
+                    <div class="service-card">
+                        <div class="icon">
+                            <i class="ri-pulse-line"></i>
+                        </div>
+                        <h3>Nesciunt Mete</h3>
+                        <p>
+                            Provident nihil minus qui consequatur non omnis maiores. Eos accusantium minus dolores iure
+                            perferendis
+                            tempore et consequatur.
                         </p>
                     </div>
+                </div>
+
+                <div class="col-md-4 my-4">
+                    <div class="service-card">
+                        <div class="icon">
+                            <i class="ri-wifi-line"></i>
+                        </div>
+                        <h3>Eosle Commodi</h3>
+                        <p>
+                            Ut autem aut autem non a. Sint sint sit facilis nam iusto sint. Libero corrupti neque eum
+                            hic
+                            non ut
+                            nesciunt
+                            dolorem.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4 my-4">
+                    <div class="service-card">
+                        <div class="icon">
+                            <i class="ri-artboard-line"></i>
+                        </div>
+                        <h3>Ledo Markt</h3>
+                        <p>
+                            Ut excepturi voluptatem nisi sed. Quidem fuga consequatur. Minus ea aut. Vel qui id voluptas
+                            adipisci eos
+                            earum corrupti.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4 ">
+                    <div class="service-card">
+                        <div class="icon">
+                            <i class="ri-shape-line"></i>
+                        </div>
+                        <h3>Asperiores Commodit</h3>
+                        <p>
+                            Non et temporibus minus omnis sed dolor esse consequatur. Cupiditate sed error ea fuga sit
+                            provident adipisci neque.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4 ">
+                    <div class="service-card">
+                        <div class="icon">
+                            <i class="ri-calendar-line"></i>
+                        </div>
+                        <h3>Velit Doloremque</h3>
+                        <p>
+                            Cumque et suscipit saepe. Est maiores autem enim facilis ut aut ipsam corporis aut. Sed
+                            animi at
+                            autem alias eius labore.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="service-card">
+                        <div class="icon">
+                            <i class="ri-message-line"></i>
+                        </div>
+                        <h3>Dolori Architecto</h3>
+                        <p>
+                            Hic molestias ea quibusdam eos. Fugiat enim doloremque aut neque non et debitis iure.
+                            Corrupti
+                            recusandae ducimus enim.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="service_background_image my-4">
+            <div class="service_background_color">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <h1>Call To Action</h1>
+                            <p>
+                                Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat
+                                nulla
+                                pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia
+                                deserunt
+                                mollit anim id est laborum.
+                            </p>
+                        </div>
+                        <div class="col-md-4">
+                            <span>
+                                <button class="btn_primary">Call to Action</button>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="container ">
+            <div class="row my-4">
+                <div class="col-md-6 my-4">
+                    <div class="features">
+                        <div class="feature">
+                            <i class="ri-archive-line icon"></i>
+                            <div class="content">
+                                <h3>Est labore ad</h3>
+                                <p>Consequuntur sunt aut quasi enim aliquam quae harum pariatur laboris nisi ut aliquip
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="feature">
+                            <i class="ri-shopping-basket-2-line icon"></i>
+                            <div class="content">
+                                <h3>Harum esse qui</h3>
+                                <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="feature">
+                            <i class="ri-wifi-line icon"></i>
+                            <div class="content">
+                                <h3>Aut occaecati</h3>
+                                <p>Aut suscipit aut cum nemo deleniti aut omnis. Doloribus ut maiores omnis facere</p>
+                            </div>
+                        </div>
+
+                        <div class="feature">
+                            <i class="ri-vidicon-2-line icon"></i>
+                            <div class="content">
+                                <h3>Beatae veritatis</h3>
+                                <p>Expedita veritatis consequuntur nihil tempore laudantium vitae denat pacta</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 my-4">
+                    <div class="image"></div>
+                </div>
+            </div>
+
+            <div class="logo-grid my-5">
+                <div class="logo-box">
+                    <span class="image_1"></span>
+                </div>
+                <div class="logo-box">
+                    <span class="image_2"></span>
+                </div>
+                <div class="logo-box">
+                    <span class="image_3"></span>
+                </div>
+                <div class="logo-box">
+                    <span class="image_4"></span>
+                </div>
+                <div class="logo-box">
+                    <span class="image_5"></span>
+                </div>
+                <div class="logo-box">
+                    <span class="image_6"></span>
+                </div>
+                <div class="logo-box">
+                    <span class="image_7"></span>
+                </div>
+                <div class="logo-box">
+                    <span class="image_8"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bcg_imag">
+            <div class="container">
+                <div class="service_bcg_text">
+                    <h1>
+                        What we have achieved so far
+                    </h1>
+                    <p>
+                        Iusto et labore modi qui sapiente xpedita tempora et aut non ipsum consequatur illo.
+                    </p>
+                </div> <br>
+                <div class="client_numbers">
+                    <span>
+                        <h1>232</h1>
+                        <p>Clients</p>
+                    </span>
+                    <span>
+                        <h1>521</h1>
+                        <p>Projects</p>
+                    </span>
+                    <span>
+                        <h1>1453</h1>
+                        <p>Hours Of Support</p>
+                    </span>
+                    <span>
+                        <h1>32</h1>
+                        <p>Workers</p>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio">
+        <div class="container my-5">
+            <div class="row">
+                <div id="nav_section">
+                    <h2 class="nav_title">Portfolio</h2>
+                    <p class="section_subtitle">
+                        Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit as
+                    </p>
+                </div>
+
+                <nav class="portfolio-filter">
+                    <ul class="nav-menu">
+                        <li routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+                            <a routerLink="/all">All</a>
+                        </li>
+                        <li routerLinkActive="active">
+                            <a routerLink="/appdata">App</a>
+                        </li>
+                        <li routerLinkActive="active">
+                            <a routerLink="/card">Card</a>
+                        </li>
+                        <li routerLinkActive="active">
+                            <a routerLink="/web">Web</a>
+                        </li>
+                    </ul>
+
+                </nav>
+                <router-outlet></router-outlet>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing">
+        <div class="pricing_backgl">
+            <div class="container">
+                <div class="row">
+                    <div id="nav_section">
+                        <h1 class="nav_title">Pricing</h1>
+                        <p class="section_subtitle">
+                            Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit
+                        </p>
+                    </div>
+
                     <div class="col-md-4">
-                        <span>
-                            <button class="btn_primary">Call to Action</button>
-                        </span>
+                        <div class="pricing-box">
+                            <h3>Free</h3>
+                            <p class="price"><span>$</span>0<span>/month</span></p>
+                            <ul>
+                                <li>Aida dere</li>
+                                <li>Nec feugiat nisl</li>
+                                <li>Nulla at volutpat dola</li>
+                                <li class="disabled">Pharetra massa</li>
+                                <li class="disabled">Massa ultricies mi</li>
+                            </ul>
+                            <button>Buy Now</button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="pricing-box recommended">
+                            <div class="badge">Recommended</div>
+                            <h3>Business</h3>
+                            <p class="price"><span>$</span>19<span>/month</span></p>
+                            <ul>
+                                <li>Aida dere</li>
+                                <li>Nec feugiat nisl</li>
+                                <li>Nulla at volutpat dola</li>
+                                <li>Pharetra massa</li>
+                                <li class="disabled">Massa ultricies mi</li>
+                            </ul>
+                            <button>Buy Now</button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="pricing-box">
+                            <h3>Developer</h3>
+                            <p class="price"><span>$</span>29<span>/month</span></p>
+                            <ul>
+                                <li>Aida dere</li>
+                                <li>Nec feugiat nisl</li>
+                                <li>Nulla at volutpat dola</li>
+                                <li>Pharetra massa</li>
+                                <li>Massa ultricies mi</li>
+                            </ul>
+                            <button>Buy Now</button>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
 
-    </div>
+        <div class="question my-5">
+            <div class="row">
+                <div class="col-md-7">
+                    <h2>
+                        Frequently Asked <span>Questions</span>
+                    </h2>
+                    <p>
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+                        labore et dolore magna aliqua. Duis aute irure dolor in reprehenderit
+                    </p>
+                    <div class="faq-box">
+                        <details>
+                            <summary><i class="ri-question-line"></i> Non consectetur a erat nam at lectus urna duis?
+                            </summary>
+                            <p>
+                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+                                incididunt ut
+                                labore et dolore magna aliqua.
+                            </p>
+                        </details>
 
-    <div class="container ">
-        <div class="row my-4">
-            <div class="col-md-6 my-4">
-                <div class="features">
-                    <div class="feature">
-                        <i class="ri-archive-line icon"></i>
-                        <div class="content">
-                            <h3>Est labore ad</h3>
-                            <p>Consequuntur sunt aut quasi enim aliquam quae harum pariatur laboris nisi ut aliquip</p>
-                        </div>
+                        <details>
+                            <summary> <i class="ri-question-line"></i>Feugiat scelerisque varius morbi enim nunc
+                                faucibus a
+                                pellentesque?</summary>
+                            <p>
+                                When you click on the question, the answer appears below it. Simple and clean!
+                            </p>
+                        </details>
+
+                        <details>
+                            <summary> <i class="ri-question-line"></i>Dolor sit amet consectetur adipiscing elit
+                                pellentesque?</summary>
+                            <p>
+                                Eleifend mi in nulla posuere sollicitudin aliquam ultrices sagittis orci. Faucibus
+                                pulvinar
+                                elementum integer enim. Sem nulla pharetra diam sit amet nisl suscipit. Rutrum tellus
+                                pellentesque eu tincidunt. Lectus urna duis convallis convallis tellus. Urna molestie at
+                                elementum eu facilisis sed odio morbi quis
+                            </p>
+                        </details>
                     </div>
 
-                    <div class="feature">
-                        <i class="ri-shopping-basket-2-line icon"></i>
-                        <div class="content">
-                            <h3>Harum esse qui</h3>
-                            <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt</p>
-                        </div>
-                    </div>
-
-                    <div class="feature">
-                        <i class="ri-wifi-line icon"></i>
-                        <div class="content">
-                            <h3>Aut occaecati</h3>
-                            <p>Aut suscipit aut cum nemo deleniti aut omnis. Doloribus ut maiores omnis facere</p>
-                        </div>
-                    </div>
-
-                    <div class="feature">
-                        <i class="ri-vidicon-2-line icon"></i>
-                        <div class="content">
-                            <h3>Beatae veritatis</h3>
-                            <p>Expedita veritatis consequuntur nihil tempore laudantium vitae denat pacta</p>
-                        </div>
-                    </div>
+                </div>
+                <div class="col-md-5">
+                    <div class="img_first"></div>
                 </div>
             </div>
-
-            <div class="col-md-6 my-4">
-                <div class="image"></div>
-            </div>
         </div>
+    </section>
 
-        <div class="logo-grid my-5">
-            <div class="logo-box">
-                <span class="image_1"></span>
-            </div>
-            <div class="logo-box">
-                <span class="image_2"></span>
-            </div>
-            <div class="logo-box">
-                <span class="image_3"></span>
-            </div>
-            <div class="logo-box">
-                <span class="image_4"></span>
-            </div>
-            <div class="logo-box">
-                <span class="image_5"></span>
-            </div>
-            <div class="logo-box">
-                <span class="image_6"></span>
-            </div>
-            <div class="logo-box">
-                <span class="image_7"></span>
-            </div>
-            <div class="logo-box">
-                <span class="image_8"></span>
-            </div>
-        </div>
-    </div>
-
-    <div class="bcg_imag">
-        <div class="container">
-            <div class="service_bcg_text">
-                <h1>
-                    What we have achieved so far
-                </h1>
-                <p>
-                    Iusto et labore modi qui sapiente xpedita tempora et aut non ipsum consequatur illo.
-                </p>
-            </div> <br>
-            <div class="client_numbers">
-                <span>
-                    <h1>232</h1>
-                    <p>Clients</p>
-                </span>
-                <span>
-                    <h1>521</h1>
-                    <p>Projects</p>
-                </span>
-                <span>
-                    <h1>1453</h1>
-                    <p>Hours Of Support</p>
-                </span>
-                <span>
-                    <h1>32</h1>
-                    <p>Workers</p>
-                </span>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section id="portfolio">
-    <div class="container my-5">
-        <div class="row">
-            <div id="nav_section">
-                <h2 class="nav_title">Portfolio</h2>
-                <p class="section_subtitle">
-                    Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit as
-                </p>
-            </div>
-
-            <nav class="portfolio-filter">
-                <ul class="nav-menu">
-                    <li routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-                        <a routerLink="/all">All</a>
-                    </li>
-                    <li routerLinkActive="active">
-                        <a routerLink="/appdata">App</a>
-                    </li>
-                    <li routerLinkActive="active">
-                        <a routerLink="/card">Card</a>
-                    </li>
-                    <li routerLinkActive="active">
-                        <a routerLink="/web">Web</a>
-                    </li>
-                </ul>
-
-            </nav>
-            <router-outlet></router-outlet>
-        </div>
-    </div>
-</section>
-
-<section id="pricing">
-    <div class="pricing_backgl">
+    <section id="Recent_Blog_Posts">
         <div class="container">
             <div class="row">
                 <div id="nav_section">
-                    <h1 class="nav_title">Pricing</h1>
+                    <h1 class="nav_title">
+                        Recent Blog Posts
+                    </h1>
+                    <p class="section_subtitle">
+                        Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit
+                    </p>
+                </div>
+
+                <div class="col-md-4 my-4">
+                    <div class="card">
+                        <img src="/img/blog/blog-1.jpg" alt="Politics" />
+                        <div class="card-body">
+                            <p class="category">Politics</p>
+                            <h3 class="title">Dolorum optio tempore voluptas dignissimos</h3>
+
+                            <div class="author">
+                                <img src="/img/blog/blog-author.jpg" alt="Maria Doe" />
+                                <div>
+                                    <h4>Maria Doe</h4>
+                                    <p>Jan 1, 2022</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 my-4">
+                    <div class="card">
+                        <img src="/img/blog/blog-2.jpg" alt="Sports" />
+                        <div class="card-body">
+                            <p class="category">Sports</p>
+                            <h3 class="title">Nisi magni odit consequatur autem nulla dolorem</h3>
+
+                            <div class="author">
+                                <img src="/img/blog/blog-author-2.jpg" alt="Allisa Mayer" />
+                                <div>
+                                    <h4>Allisa Mayer</h4>
+                                    <p>Jun 5, 2022</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 my-4">
+                    <div class="card">
+                        <img src="/img/blog/blog-3.jpg" alt="Entertainment" />
+                        <div class="card-body">
+                            <p class="category">Entertainment</p>
+                            <h3 class="title">Possimus soluta ut id suscipit ea ut in quo quia et soluta</h3>
+
+                            <div class="author">
+                                <img src="/img/blog/blog-author-3.jpg" alt="Mark Dower" />
+                                <div>
+                                    <h4>Mark Dower</h4>
+                                    <p>Jun 22, 2022</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contect">
+        <div class="container">
+            <div class="row">
+                <div id="nav_section">
+                    <h1 class="nav_title">
+                        Contact
+                    </h1>
                     <p class="section_subtitle">
                         Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit
                     </p>
                 </div>
 
                 <div class="col-md-4">
-                    <div class="pricing-box">
-                        <h3>Free</h3>
-                        <p class="price"><span>$</span>0<span>/month</span></p>
-                        <ul>
-                            <li>Aida dere</li>
-                            <li>Nec feugiat nisl</li>
-                            <li>Nulla at volutpat dola</li>
-                            <li class="disabled">Pharetra massa</li>
-                            <li class="disabled">Massa ultricies mi</li>
-                        </ul>
-                        <button>Buy Now</button>
+                    <div class="contact-info">
+                        <div class="info-item">
+                            <div class="icon">
+                                <i class="ri-map-pin-line"></i>
+                            </div>
+                            <div class="details">
+                                <h4>Address</h4>
+                                <p>A108 Adam Street, New York, NY 535022</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="icon">
+                                <i class="ri-phone-line"></i>
+                            </div>
+                            <div class="details">
+                                <h4>Call Us</h4>
+                                <p>+1 5589 55488 55</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="icon">
+                                <i class="ri-mail-line"></i>
+                            </div>
+                            <div class="details">
+                                <h4>Email Us</h4>
+                                <p>infoexample.com</p>
+                            </div>
+                        </div>
                     </div>
+
                 </div>
 
-                <div class="col-md-4">
-                    <div class="pricing-box recommended">
-                        <div class="badge">Recommended</div>
-                        <h3>Business</h3>
-                        <p class="price"><span>$</span>19<span>/month</span></p>
-                        <ul>
-                            <li>Aida dere</li>
-                            <li>Nec feugiat nisl</li>
-                            <li>Nulla at volutpat dola</li>
-                            <li>Pharetra massa</li>
-                            <li class="disabled">Massa ultricies mi</li>
-                        </ul>
-                        <button>Buy Now</button>
-                    </div>
-                </div>
+                <div class="col-md-8">
+                    <form class="contact-form">
+                        <div class="form-row">
+                            <input type="text" name="name" placeholder="Your Name" required>
+                            <input type="email" name="email" placeholder="Your Email" required>
+                        </div>
 
-                <div class="col-md-4">
-                    <div class="pricing-box">
-                        <h3>Developer</h3>
-                        <p class="price"><span>$</span>29<span>/month</span></p>
-                        <ul>
-                            <li>Aida dere</li>
-                            <li>Nec feugiat nisl</li>
-                            <li>Nulla at volutpat dola</li>
-                            <li>Pharetra massa</li>
-                            <li>Massa ultricies mi</li>
-                        </ul>
-                        <button>Buy Now</button>
-                    </div>
+                        <div class="form-row">
+                            <input type="text" name="subject" placeholder="Subject" required>
+                        </div>
+
+                        <div class="form-row">
+                            <textarea name="message" rows="6" placeholder="Message" required></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <button type="submit">Send Message</button>
+                        </div>
+                    </form>
+
                 </div>
             </div>
         </div>
-    </div>
+    </section>
 
-    <div class="question my-5">
-        <div class="row">
-            <div class="col-md-7">
-                <h2>
-                    Frequently Asked <span>Questions</span>
-                </h2>
+    <section id="footer">
+        <div class="container">
+            <div class="footer-content">
+                <h2>KnightOne</h2>
                 <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-                    labore et dolore magna aliqua. Duis aute irure dolor in reprehenderit
+                    Et aut eum quis fuga eos sunt ipsa nihil. Labore corporis magni eligendi fuga maxime saepe commodi
+                    placeat.
                 </p>
-                <div class="faq-box">
-                    <details>
-                        <summary><i class="ri-question-line"></i> Non consectetur a erat nam at lectus urna duis?
-                        </summary>
-                        <p>
-                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut
-                            labore et dolore magna aliqua.
-                        </p>
-                    </details>
 
-                    <details>
-                        <summary> <i class="ri-question-line"></i>Feugiat scelerisque varius morbi enim nunc faucibus a
-                            pellentesque?</summary>
-                        <p>
-                            When you click on the question, the answer appears below it. Simple and clean!
-                        </p>
-                    </details>
-
-                    <details>
-                        <summary> <i class="ri-question-line"></i>Dolor sit amet consectetur adipiscing elit
-                            pellentesque?</summary>
-                        <p>
-                            Eleifend mi in nulla posuere sollicitudin aliquam ultrices sagittis orci. Faucibus pulvinar
-                            elementum integer enim. Sem nulla pharetra diam sit amet nisl suscipit. Rutrum tellus
-                            pellentesque eu tincidunt. Lectus urna duis convallis convallis tellus. Urna molestie at
-                            elementum eu facilisis sed odio morbi quis
-                        </p>
-                    </details>
+                <div class="social-icons">
+                    <a href="#"><i class="ri-twitter-x-fill"></i></a>
+                    <a href="#"><i class="ri-facebook-fill"></i></a>
+                    <a href="#"><i class="ri-instagram-fill"></i></a>
+                    <a href="#"><i class="ri-skype-fill"></i></a>
+                    <a href="#"><i class="ri-linkedin-fill"></i></a>
                 </div>
-
             </div>
-            <div class="col-md-5">
-                <div class="img_first"></div>
-            </div>
-        </div>
-    </div>
-</section>
 
-<section id="Recent_Blog_Posts">
-    <div class="container">
-        <div class="row">
-            <div id="nav_section">
-                <h1 class="nav_title">
-                    Recent Blog Posts
-                </h1>
-                <p class="section_subtitle">
-                    Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit
+            <div class="footer-bottom">
+                <p>Copyright <strong>KnightOne</strong> All Rights Reserved</p>
+                <p>
+                    Designed by <a href="#">BootstrapMade</a> Distributed by
+                    <a href="#">ThemeWagon</a>
                 </p>
             </div>
-
-            <div class="col-md-4 my-4">
-                <div class="card">
-                    <img src="/img/blog/blog-1.jpg" alt="Politics" />
-                    <div class="card-body">
-                        <p class="category">Politics</p>
-                        <h3 class="title">Dolorum optio tempore voluptas dignissimos</h3>
-
-                        <div class="author">
-                            <img src="/img/blog/blog-author.jpg" alt="Maria Doe" />
-                            <div>
-                                <h4>Maria Doe</h4>
-                                <p>Jan 1, 2022</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4 my-4">
-                <div class="card">
-                    <img src="/img/blog/blog-2.jpg" alt="Sports" />
-                    <div class="card-body">
-                        <p class="category">Sports</p>
-                        <h3 class="title">Nisi magni odit consequatur autem nulla dolorem</h3>
-
-                        <div class="author">
-                            <img src="/img/blog/blog-author-2.jpg" alt="Allisa Mayer" />
-                            <div>
-                                <h4>Allisa Mayer</h4>
-                                <p>Jun 5, 2022</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4 my-4">
-                <div class="card">
-                    <img src="/img/blog/blog-3.jpg" alt="Entertainment" />
-                    <div class="card-body">
-                        <p class="category">Entertainment</p>
-                        <h3 class="title">Possimus soluta ut id suscipit ea ut in quo quia et soluta</h3>
-
-                        <div class="author">
-                            <img src="/img/blog/blog-author-3.jpg" alt="Mark Dower" />
-                            <div>
-                                <h4>Mark Dower</h4>
-                                <p>Jun 22, 2022</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
         </div>
-    </div>
-</section>
-
-<section id="contect">
-    <div class="container">
-        <div class="row">
-            <div id="nav_section">
-                <h1 class="nav_title">
-                    Contact
-                </h1>
-                <p class="section_subtitle">
-                    Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit
-                </p>
-            </div>
-
-            <div class="col-md-4">
-                <div class="contact-info">
-                    <div class="info-item">
-                        <div class="icon">
-                            <i class="ri-map-pin-line"></i>
-                        </div>
-                        <div class="details">
-                            <h4>Address</h4>
-                            <p>A108 Adam Street, New York, NY 535022</p>
-                        </div>
-                    </div>
-
-                    <div class="info-item">
-                        <div class="icon">
-                            <i class="ri-phone-line"></i>
-                        </div>
-                        <div class="details">
-                            <h4>Call Us</h4>
-                            <p>+1 5589 55488 55</p>
-                        </div>
-                    </div>
-
-                    <div class="info-item">
-                        <div class="icon">
-                            <i class="ri-mail-line"></i>
-                        </div>
-                        <div class="details">
-                            <h4>Email Us</h4>
-                            <p>infoexample.com</p>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-
-            <div class="col-md-8">
-                <form class="contact-form">
-                    <div class="form-row">
-                        <input type="text" name="name" placeholder="Your Name" required>
-                        <input type="email" name="email" placeholder="Your Email" required>
-                    </div>
-
-                    <div class="form-row">
-                        <input type="text" name="subject" placeholder="Subject" required>
-                    </div>
-
-                    <div class="form-row">
-                        <textarea name="message" rows="6" placeholder="Message" required></textarea>
-                    </div>
-
-                    <div class="form-row">
-                        <button type="submit">Send Message</button>
-                    </div>
-                </form>
-
-            </div>
-        </div>
-    </div>
-</section>
-
-<section id="footer">
-    <div class="container">
-        <div class="footer-content">
-            <h2>KnightOne</h2>
-            <p>
-                Et aut eum quis fuga eos sunt ipsa nihil. Labore corporis magni eligendi fuga maxime saepe commodi
-                placeat.
-            </p>
-
-            <div class="social-icons">
-                <a href="#"><i class="ri-twitter-x-fill"></i></a>
-                <a href="#"><i class="ri-facebook-fill"></i></a>
-                <a href="#"><i class="ri-instagram-fill"></i></a>
-                <a href="#"><i class="ri-skype-fill"></i></a>
-                <a href="#"><i class="ri-linkedin-fill"></i></a>
-            </div>
-        </div>
-
-        <div class="footer-bottom">
-            <p>Copyright <strong>KnightOne</strong> All Rights Reserved</p>
-            <p>
-                Designed by <a href="#">BootstrapMade</a> Distributed by
-                <a href="#">ThemeWagon</a>
-            </p>
-        </div>
-    </div>
-</section>
+    </section>
+</ng-template>
